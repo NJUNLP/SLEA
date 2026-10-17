@@ -1,0 +1,7 @@
+model: ${SLEA_MODEL}
+dataset: ${SLEA_DATASET}
+covariance_dir: ${SLEA_COVARIANCE_DIR}
+cache_root: ${SLEA_CACHE_ROOT}
+output_root: ${SLEA_OUTPUT_ROOT}
+read_only_roots:
+  - ${SLEA_SOURCE_ROOT}

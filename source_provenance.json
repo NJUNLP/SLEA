@@ -1,0 +1,533 @@
+[
+  {
+    "destination": "src/slea/qp.py",
+    "legacy_source": "shared_key_editing/src/qp.py",
+    "legacy_file_sha256": "88cf31395369b0911174508cdecfab9f5a3f065501a9b8c98d6c2823c882da68",
+    "functions": [
+      "qp_min_bQb",
+      "optimal_key_stats",
+      "opt_key_of",
+      "maxmin_key",
+      "maxmin_weights"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets"
+  },
+  {
+    "destination": "src/slea/firing.py",
+    "legacy_source": "shared_key_editing/src/firing.py",
+    "legacy_file_sha256": "e444f6483915d68688d813299840e48e33e007067db403e038a01f20fe28c524",
+    "functions": [
+      "select_fire_positions"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets"
+  },
+  {
+    "destination": "src/slea/requests.py",
+    "legacy_source": "shared_key_editing/src/requests.py",
+    "legacy_file_sha256": "820cc7fb19e249195f471cfb0c3ceb8db785554db997df62e34ea3cffcc570d7",
+    "functions": [
+      "_abs_inj",
+      "_encode_target",
+      "probe_hidden",
+      "make_easyedit_req"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets",
+    "adapted_functions": [
+      "build_align_rows"
+    ],
+    "language_iteration_change": "iterate explicit ordered request mapping instead of global five-language list; the optimizer formula, token handling, update count, and anchor selection remain unchanged; global LANGUAGES is not mutated"
+  },
+  {
+    "destination": "src/slea/value_opt.py",
+    "legacy_source": "shared_key_editing/src/value_opt.py",
+    "legacy_file_sha256": "b579a277aa472fc8a86e623e81b243326fe71d1ff717199259f7fd5292c028ac",
+    "functions": [],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets",
+    "adapted_functions": [
+      "compute_z_multilingual"
+    ],
+    "language_iteration_change": "iterate explicit ordered request mapping instead of global five-language list; the optimizer formula, token handling, update count, and anchor selection remain unchanged; global LANGUAGES is not mutated"
+  },
+  {
+    "destination": "src/slea/memit_write.py",
+    "legacy_source": "shared_key_editing/src/memit_write.py",
+    "legacy_file_sha256": "1eb987117046e4e568bfefd7b765511fa0cc40d615fea90f93e2dde6e3b540b3",
+    "functions": [
+      "upd_matrix_match_shape",
+      "execute_memit_with_zs",
+      "execute_pairs_solve",
+      "apply_zs_write",
+      "snapshot_weights",
+      "restore_weights",
+      "make_cur_zs_fn"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets"
+  },
+  {
+    "destination": "src/slea/metrics.py",
+    "legacy_source": "shared_key_editing/src/metrics.py",
+    "legacy_file_sha256": "52efc496f59fd7286f160cd73cadd30a8cf8e34dfcc674f90bc206d3a9dcaf37",
+    "functions": [
+      "wrap_qa_prompt",
+      "compute_token_log_likelihood",
+      "compute_target_score",
+      "compute_efficacy",
+      "compute_generality",
+      "compute_locality",
+      "capture_greedy_predictions"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; get_cov supplied from validated external assets"
+  },
+  {
+    "destination": "src/slea/prompts.py",
+    "legacy_source": "shared_key_editing/src/value_prompts.py",
+    "legacy_file_sha256": "bc18086c3ce516b9076b49b33bc24106795d5fb536121d9f56fe0befa2330c2b",
+    "changes": "selected literal prompt definitions; strings unchanged"
+  },
+  {
+    "destination": "src/slea/vendor/nethook.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/util/nethook.py",
+    "legacy_file_sha256": "6bff0c78aab0cd69e51447dc7616bb1897c4679557528be55c8e72f089146e1f",
+    "symbols": [
+      "Trace",
+      "TraceDict",
+      "StopForward",
+      "recursive_copy",
+      "invoke_with_optional_args",
+      "get_module",
+      "get_parameter",
+      "set_requires_grad",
+      "get_hidden_state",
+      "replace_hidden_state"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/device.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/util/device.py",
+    "legacy_file_sha256": "e67f0c34c52dda457468e0e51cfb7792156eea1af756d73132a2694593e4117b",
+    "symbols": [
+      "normalize_device",
+      "get_module_device",
+      "copy_to_param"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/repr_tools.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/rome/repr_tools.py",
+    "legacy_file_sha256": "492c076b4c57ba2e1b031522b4595270e2881aad05a4a8ba678938338b48288f",
+    "symbols": [
+      "get_reprs_at_word_tokens",
+      "get_words_idxs_in_templates",
+      "get_reprs_at_idxs"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/lookup.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/memit/compute_z.py",
+    "legacy_file_sha256": "83199fe5dafd2a364d20b9a4bf518201c739ca877c32cc9af4071dca3c3839f5",
+    "symbols": [
+      "get_module_input_output_at_words",
+      "find_fact_lookup_idx"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/compute_ks.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/memit/compute_ks.py",
+    "legacy_file_sha256": "56844293c43dc17acb4761fafd8080e147dbd8e0fc1cb037c70ab94a1ff3bd15",
+    "symbols": [
+      "compute_ks"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/generate.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/util/generate.py",
+    "legacy_file_sha256": "e4d5528923bc0643e3d6bed12c5bba534d69b2f69ab5f18403b317bc2e35fc38",
+    "symbols": [
+      "generate_fast"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/vendor/contexts.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/memit/memit_main.py",
+    "legacy_file_sha256": "814c7ef30e6a884609de70970748bb23b1728de4d94da2edd3d1c4ed8169b74b",
+    "symbols": [
+      "get_context_templates",
+      "LANG_CONTEXT_SEEDS",
+      "CONTEXT_TEMPLATES_CACHE"
+    ],
+    "changes": "selected symbols only; imports relocated; comments/docstrings omitted; future annotations avoid top-level EasyEdit imports"
+  },
+  {
+    "destination": "src/slea/qp.py",
+    "legacy_source": "shared_key_editing/src/qp.py",
+    "legacy_file_sha256": "88cf31395369b0911174508cdecfab9f5a3f065501a9b8c98d6c2823c882da68",
+    "functions": [
+      "achieved",
+      "combined_A",
+      "fused_key_of"
+    ],
+    "adapted_functions": ["build_optimal_keys"],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; build_optimal_keys retains the unit-metric QP branch only, with its computations unchanged"
+  },
+  {
+    "destination": "src/slea/firing.py",
+    "legacy_source": "shared_key_editing/src/firing.py",
+    "legacy_file_sha256": "e444f6483915d68688d813299840e48e33e007067db403e038a01f20fe28c524",
+    "functions": [
+      "fire_smap",
+      "select_fire_positions_multi",
+      "fact_smax"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; executable AST unchanged"
+  },
+  {
+    "destination": "src/slea/memit_write.py",
+    "legacy_source": "shared_key_editing/src/memit_write.py",
+    "legacy_file_sha256": "1eb987117046e4e568bfefd7b765511fa0cc40d615fea90f93e2dde6e3b540b3",
+    "functions": [
+      "execute_memit_shared_key"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; executable AST unchanged"
+  },
+  {
+    "destination": "src/slea/preserve_select.py",
+    "legacy_source": "shared_key_editing/src/preserve_select.py",
+    "legacy_file_sha256": "e81179bafa2b6b9a9add634aae8c9896304fdc5f7bc301bdf5c07ea90a5167bc",
+    "functions": [
+      "cand_keys",
+      "mcos_matrix",
+      "select_topk_s",
+      "select_sdedup",
+      "select_greedy"
+    ],
+    "changes": "selected paper-used functions only; imports relocated; comments/docstrings omitted; executable AST unchanged"
+  },
+  {
+    "destination": "src/slea/alphaedit.py",
+    "legacy_source": "shared_key_editing/scripts/py/run_alphaedit.py",
+    "legacy_file_sha256": "e7092de5987a8abf33b6d88002cb885b962303a9c6b1c20867fc469651a4415b",
+    "functions": [
+      "execute_alphaedit_solve",
+      "apply_upds"
+    ],
+    "changes": "selected functions only; imports relocated; comments/docstrings omitted; executable AST unchanged"
+  },
+  {
+    "destination": "src/slea/benchmarks.py",
+    "legacy_source": "shared_key_editing/experiments/mlake/adapt_data.py",
+    "legacy_file_sha256": "678c9607af7384ea382f9dea0aa949eb1441588e77b2a8cf39f891d22fa25e24",
+    "functions": [
+      "answer_span",
+      "cap_spans",
+      "subject_latin",
+      "subject_ja",
+      "subject_zh",
+      "extract_subject",
+      "relation_key_en"
+    ],
+    "changes": "only pure subject/relation helpers and constants; unchanged executable AST; no legacy path setup or output side effects",
+    "orchestration_changes": "adapt_mlake parameterizes the raw directory and returns entries/report instead of writing legacy paths; fixed 200-fact edit partition, extraction, stable relation ordering, and neighbors preserved; exact equality checked against all 765 historical adapted entries"
+  },
+  {
+    "destination": "src/slea/benchmarks.py",
+    "legacy_source": "new_experiments/scripts/exp_bmike53_run.py",
+    "legacy_file_sha256": "7d6d794e8dff586927cedb28ba8007ccd0236b9ada818536ef6a167cfcc8d4b5",
+    "adapted_functions": [
+      "load_bmike_entries"
+    ],
+    "changes": "parameterize parsed local JSONL path; explicit fifteen-language order; select offset once after complete-language filtering; reject unavailable counts and duplicate selected IDs; exact entries checked at n100, n200, offset7"
+  },
+  {
+    "destination": "src/slea/qa.py",
+    "legacy_source": "shared_key_editing/experiments/mlake/run_arm_ml.py",
+    "legacy_file_sha256": "315d3682fd28efc81aa6ecb4b82e02e87c91b73939ce582ac9f8630fd426274a",
+    "adapted_functions": [
+      "normalize_answer",
+      "alias_scores",
+      "evaluate_qa"
+    ],
+    "changes": "MLaKE norm/qa_alias_eval protocol retained; record raw continuations/answers/aliases for independent reaggregation; greedy20, no sampling, normalize by lowercasing and removing whitespace, contains match"
+  },
+  {
+    "destination": "src/slea/variants.py",
+    "legacy_source": "shared_key_editing/experiments/mlake/run_arm_ml.py",
+    "legacy_file_sha256": "315d3682fd28efc81aa6ecb4b82e02e87c91b73939ce582ac9f8630fd426274a",
+    "adapted_functions": [
+      "source_key dispatch"
+    ],
+    "changes": "MLaKE apply_b0_lang protocol retained; frozen natural source-language keys, target_align, bare source-language residuals, empty preservation matrix"
+  },
+  {
+    "destination": "src/slea/prompts.py",
+    "legacy_source": "new_experiments/scripts/templates_53lang.py",
+    "legacy_file_sha256": "b6a4fab94b881c2e58023d468be9d4cf2714b1acab723b06bee7430e98736b99",
+    "changes": "select only the additional ten BMIKE languages; preserve native template strings exactly; five-language defaults and language list remain unchanged"
+  },
+  {
+    "destination": "src/slea/bmike.py",
+    "legacy_source": "new_experiments/scripts/exp_bmike53_run.py",
+    "legacy_file_sha256": "7d6d794e8dff586927cedb28ba8007ccd0236b9ada818536ef6a167cfcc8d4b5",
+    "changes": "explicit fifteen-language headline/fallback solve; CPU QP, float64 protection directions, generalized combined firing, exact thresholds and pair targets; CPU metric copies retained once without changing arithmetic"
+  },
+  {
+    "destination": "src/slea/bmike.py",
+    "legacy_source": "shared_key_editing/experiments/sae_key_optimization/run_bmike_s16_vs_mean.py",
+    "legacy_file_sha256": "aa21e9c0796cde70bcadd5cd0d9b4176ff479ad22f64d997ea7f82b6ac2be018",
+    "changes": "QP-versus-mean comparison: CPU QP or mean/unit-M direction; preserve float32 protection keys and aligned float32 targets; roles separated from float64-direction headline arm"
+  },
+  {
+    "destination": "src/slea/stats.py",
+    "legacy_source": "shared_key_editing/scripts/py/collect_scaling_grid.py",
+    "legacy_file_sha256": "4ea5873bcd3a7671d3a3ccb95d477d1dae0c50857adfe332d797612135f9ffcd",
+    "functions": [
+      "per_fact",
+      "wilcoxon_loc",
+      "mcnemar_eff"
+    ],
+    "changes": "selected pure statistics functions only, unchanged executable AST; fresh default_rng(20260720) and 10000 sequential fact resamples per comparison; no historical score constants"
+  },
+  {
+    "destination": "src/slea/weighted_value.py",
+    "legacy_source": "shared_key_editing/experiments/value_opt_diag/run_delta_opt.py",
+    "legacy_file_sha256": "4b8c90dfe2a774cdc812cbf298aae48385d29661c6ee5e0a99f1d30f01c9f090",
+    "functions": [
+      "qp_weights_for_fact"
+    ],
+    "adapted_functions": ["compute_z_weighted"],
+    "changes": "retain the paper's joint NLL+KL weighting and QP-combination objectives; fixed weighted KL branch preserves its numerical operations; layer-averaged coefficient function unchanged; imports relocated and comments/docstrings omitted"
+  },
+  {
+    "destination": "src/slea/value_geometry.py",
+    "legacy_source": "shared_key_editing/experiments/value_diagnostics/diag_delta.py",
+    "legacy_file_sha256": "e389ed16045b79d0a9ec4ad330fdc124f692f4e11520f0dae6a00280d220afed",
+    "functions": ["cosine"],
+    "adapted_functions": ["analyze_values"],
+    "changes": "retain float32 magnitude, pull, global language-subspace, centered across-fact SVD and least-squares formulas; replace legacy filesystem IO with verified external prepared artifacts; add delta-target cosine using the same cosine formula; key correlations explicitly excluded, not replaced with historical diagnostics"
+  },
+  {
+    "destination": "src/slea/neighborhoods.py",
+    "legacy_source": "shared_key_editing/src/evaluate.py",
+    "legacy_file_sha256": "8bc9f776f25ea2ff39eb792bef7c14aad4e76d9c5f0bf9b3f21785cabd5a4213",
+    "functions": ["rel_signature", "build_n_eval"],
+    "changes": "unchanged executable AST; seed 20260721 over the full aligned split, positional source indices, local string deduplication and entity top-up preserved; selected prompts receive fact identities and independent evidence checks"
+  },
+  {
+    "destination": "src/slea/neighborhoods.py",
+    "legacy_source": "shared_key_editing/src/firing.py",
+    "legacy_file_sha256": "e444f6483915d68688d813299840e48e33e007067db403e038a01f20fe28c524",
+    "functions": ["extract_span"],
+    "changes": "unchanged entity-span function and literal regex/particle/stopword constants; used to reproduce the historical neighborhood-template mining"
+  },
+  {
+    "destination": "src/slea/variants.py",
+    "legacy_source": "shared_key_editing/src/pipeline.py",
+    "legacy_file_sha256": "5304253fc17dd4739b830f1fcb46efbf9ab95094ce96dd31891dd9092524019c",
+    "adapted_functions": ["fresh-neighborhood per-language protection dispatch"],
+    "changes": "retain run_preserve_arm key_mode=perlang: unconditional five natural-key pairs per fact, float32 hidden-plus-offset target addition, and five-key firing protection; kept separate from the original-neighborhood S18 threshold-2 routing control"
+  },
+  {
+    "destination": "src/slea/sae_analysis.py",
+    "legacy_source": "shared_key_editing/experiments/sae_residual_analysis/run_partC_analysis.py",
+    "legacy_file_sha256": "1a7612c4df6b50a91ae0264e37efcf315cfb433e0dd080cd4cc4b62f7ba7396f",
+    "adapted_functions": ["analyze_profiles"],
+    "changes": "retain profile-normalized specificity, top-set Jaccard, union-top1000 Spearman, directional random sets and draw order; initialize original RandomState(0) per analysis invocation; omit plotting and unused raw-specificity tensor; preserve intersection/M random baseline with explicit non-Jaccard labeling; external weights-only aggregate loading does not claim new SAE model execution"
+  },
+  {
+    "destination": "src/slea/sae_capture.py",
+    "legacy_source": "shared_key_editing/src/requests.py",
+    "legacy_file_sha256": "820cc7fb19e249195f471cfb0c3ceb8db785554db997df62e34ea3cffcc570d7",
+    "functions": ["TopKSAE"],
+    "changes": "unchanged executable AST; external weights-only checkpoint loading; retain ReLU encoder without decoder-bias centering and top-k masking including selected zero values"
+  },
+  {
+    "destination": "src/slea/sae_capture.py",
+    "legacy_source": "shared_key_editing/experiments/sae_residual_analysis/run_partA_residual.py",
+    "legacy_file_sha256": "c712703cb61cfd561b8121074449bd59ac5d2430f091d82e73d30d351fdceb0b",
+    "functions": ["capture_resid_and_key"],
+    "adapted_functions": ["residual_differences", "capture_residual_analysis"],
+    "changes": "unchanged capture executable AST; retain edited-weight float32 counterfactual residual arithmetic, primary shared-minus-cached SAE difference, top-300 signed features and tie-inclusive top-100 frequency; omit unused SAE(base) calculation only; replace legacy setup with main SLEA run and validated prepared inputs, record case IDs and prompt positions, bind outputs to completion/restoration manifest"
+  },
+  {
+    "destination": "src/slea/sae_capture.py",
+    "legacy_source": "shared_key_editing/experiments/sae_residual_analysis/run_partB_monolingual.py",
+    "legacy_file_sha256": "1905cae21b9fc6bfada5450f67b7fc153083ef6db4abe7de4e60604984b96612",
+    "adapted_functions": ["load_sentences", "capture_monolingual_profiles"],
+    "changes": "preserve first-n local cached sentences without refiltering, right-padded last-real-token capture, batch-64 float32 sums and nonzero-code frequency; omit network collection fallback; use an unedited model, input identities and a new external run directory; publish aggregate only after all five languages finish rather than overwriting partial profiles"
+  },
+  {
+    "destination": "src/slea/value_geometry.py",
+    "legacy_source": "shared_key_editing/experiments/value_opt_diag/analyze_geometry.py",
+    "legacy_file_sha256": "db75e95dce56ddeee76eb955e1491b3adc82e61d14292c585505401403e57fef",
+    "functions": ["svd_pc1", "frac_in_span"],
+    "adapted_functions": ["weighted_cosine", "analyze_weighted_values"],
+    "changes": "retain coefficient, offset decomposition, per-fact hidden-state subspace, target cosine and centered-SVD formulas; use verified new offset artifacts instead of legacy files; retain all per-fact arrays and recompute worst-language indices from new keys"
+  },
+  {
+    "destination": "src/slea/value_geometry.py",
+    "legacy_source": "shared_key_editing/experiments/key_diagnostics/diag_qp_vs_mean.py",
+    "legacy_file_sha256": "e98e64d86546796082a86dcfa4f420e3fe7a66454a965d398693b290dcbefc14",
+    "adapted_functions": ["mean_key_worst_languages"],
+    "changes": "batch float64 mean-key metric inner products and take the original argmin over ordered languages; positive unit-M-norm normalization retained; no historical worst-language labels imported"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "shared_key_editing/scripts/py/key_geometry_all_models.py",
+    "legacy_file_sha256": "2c2d2c18e0023926ee6dc8051b44aaf9e5135224a32a311b1ad196051c5efe51",
+    "adapted_functions": ["analyze_keys"],
+    "changes": "batch float64 Gram products; preserve ten-pair cosine, layer/fact averaging, population dispersion, exact QP and combined firing; retain per-fact arrays; omit hardcoded historical dual-axis judgments; verify new cache provenance"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "new_experiments/scripts/exp_lang_subspace_probe.py",
+    "legacy_file_sha256": "f28ebe3a2268fbb4b2e89c20d8831f32d0e679d3324277da8c65d1c6d2a60fb9",
+    "adapted_functions": ["analyze_rank4"],
+    "changes": "preserve top-four centered global language-mean PCA, raw-key projection, metric-energy ratios, self-firing and independently recomputed original/residual QP; batch algebra and save printed quantities plus per-fact arrays"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "shared_key_editing/src/firing.py",
+    "legacy_file_sha256": "e444f6483915d68688d813299840e48e33e007067db403e038a01f20fe28c524",
+    "functions": ["span_to_tokens"],
+    "changes": "unchanged executable span-overlap mapping; reuse migrated extract_span and literal constants from neighborhoods.py"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "shared_key_editing/scripts/py/run_subject_fire.py",
+    "legacy_file_sha256": "5bfff082824f3cf6ae1227ce98710b3f44e1372a2b778c13bb86d2b9aa81fe03",
+    "adapted_functions": ["neighbor_token_metadata", "analyze_token_firing"],
+    "changes": "reuse recorded fp16 all-position keys rather than new forwards; validate matching tokenizer lengths and tensor positions; preserve first-four absolute firing, heuristic missing spans, four-decimal rounding and valid-group pooling; separately label matched last-token comparison"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "shared_key_editing/scripts/py/run_s12_preserve.py",
+    "legacy_file_sha256": "71c1f2ace6a22f0e156fad3aba34cb14cd90c2f437f59970e9cea572ddd23e98",
+    "adapted_functions": ["analyze_token_firing"],
+    "changes": "diagnostic only, not editing or E/G/L; preserve first-five last-token keys per language, signed firing, next-fact modulo-n comparison, EN/natural-norm-mean/50-iteration-maxmin/QP controls; layer-major arrays labeled explicitly"
+  },
+  {
+    "destination": "src/slea/bmike.py",
+    "legacy_source": "new_experiments/scripts/exp_bmike53_fused_kpins.py",
+    "legacy_file_sha256": "2ef552b749d72843c1bcbb71464c29da3a90a2735b16f502b2157eab4c1028fa",
+    "adapted_functions": ["fused_protection", "apply_bmike"],
+    "changes": "fifteen-language pure shared-key edit; preserve top-k per language per neighborhood slot and repeat final available rank for short prompts; fuse corresponding ranks with the existing QP routine; explicit positive pin budget, recorded source positions, unchanged fifteen-language values; separate from the five-language fused-slot budgeting policy"
+  },
+  {
+    "destination": "src/slea/qp.py",
+    "legacy_source": "shared_key_editing/experiments/sae_key_optimization/sae_key_lib.py",
+    "legacy_file_sha256": "0b00349cbfd847eff2a47262d43f6ae68d194276936911a55b900b842a94fee2",
+    "functions": ["build_cluster2_keys_all"],
+    "changes": "unchanged executable AST; enumerate all fifteen one-versus-four and two-versus-three language splits in source order; maximize sum of per-layer cluster-minimum firing; retain float32 cluster keys and the original mean-over-cluster-minima diagnostic"
+  },
+  {
+    "destination": "src/slea/variants.py",
+    "legacy_source": "shared_key_editing/experiments/sae_key_optimization/run_sae_key_opt.py",
+    "legacy_file_sha256": "22bd731727b2abee6b6956b668924161bea921a02d706a76902db5847d24202e",
+    "adapted_functions": ["apply_variant cluster2 dispatch"],
+    "changes": "retain two edit columns and duplicate shared aligned target per fact, English current-state requests, union firing protection across both cluster keys; select the same positions once rather than redundantly repeating selection for each layer; standard recorded E/G/L only"
+  },
+  {
+    "destination": "src/slea/run.py",
+    "legacy_source": "shared_key_editing/experiments/review_exp/run_seed.py",
+    "legacy_file_sha256": "9f92eae0f70f918dffbebe6fabdb1ed0f802b93930e1ce55c0754ee3a443a141",
+    "adapted_functions": ["sample_contexts", "main context resampling"],
+    "changes": "resample context templates and edit keys only, reuse verified Phase-A values/neighbors/pre-predictions, preserve SLEA solve and metrics; add an explicit recorded context-only torch seed with scoped RNG instead of treating unauthenticated legacy seed_id labels as fixed seeds; context seed binds new context/key cache identities"
+  },
+  {
+    "destination": "src/slea/value_anchor.py",
+    "legacy_source": "new_experiments/scripts/exp_anchor_swap.py",
+    "legacy_file_sha256": "2043076d6af2b86bc904c6e3c14a3eb23870904551c82aee9095505dc034ce10",
+    "adapted_functions": ["fit_anchor_values", "compare_anchors"],
+    "changes": "only refit values and compare targets/offsets; reuse verified uniform hidden states, retain float32 anchor subtraction and original cosine/relative-norm formulas; omit B0/B1 editing and E/G/L; bind anchor language and uniform input hash in a separate value artifact identity"
+  },
+  {
+    "destination": "src/slea/value_opt.py",
+    "legacy_source": "new_experiments/scripts/exp_anchor_swap.py",
+    "legacy_file_sha256": "2043076d6af2b86bc904c6e3c14a3eb23870904551c82aee9095505dc034ce10",
+    "adapted_functions": ["compute_z_multilingual optional anchor_lang"],
+    "changes": "retain default first-row behavior; explicit anchor selection changes only the hidden state used for norm penalty, clamp radius and returned target base; full ordered language NLL/KL batch and optimizer arithmetic unchanged"
+  },
+  {
+    "destination": "src/slea/kl_capture.py",
+    "legacy_source": "shared_key_editing/scripts/py/run_kl_eval.py",
+    "legacy_file_sha256": "37450db7b477c3893d1568d658cba7182d6f12f66da00925c305d5ff5de8bf9a",
+    "adapted_functions": ["capture_logprobs", "compare_logprobs", "main"],
+    "changes": "retain frozen EN/PL/shared keys, bare prompts, left-padded unshifted subject-state lookup and original length-minus-one distribution indexing under explicit legacy labels; capture true last-column distributions in the same forwards; persist all float32 distributions and per-prompt KL; no ordinary E/G/L; restore and verify weights between states"
+  },
+  {
+    "destination": "src/slea/variants.py",
+    "legacy_source": "new_experiments/scripts/exp_sae5_shared_kv.py",
+    "legacy_file_sha256": "a3a2f75a013dc500277973953801a668e4002973094d8edcbf3d602b464dbe70",
+    "adapted_functions": ["apply_variant mean_raw dispatch"],
+    "changes": "retain actual S5c unnormalized float32 arithmetic mean keys, aligned shared targets and shared-key solver; do not replace with the norm-matched mean used by the historical calibration predictor; save realized key columns for later analysis"
+  },
+  {
+    "destination": "src/slea/variants.py",
+    "legacy_source": "new_experiments/scripts/exp_sae89_alt_keys.py",
+    "legacy_file_sha256": "759b4ec4389b99a336ef51f10f990a388cc73dd0be4ee1da2b933ee2d44320c6",
+    "adapted_functions": ["apply_variant maxmin_natural_norm dispatch"],
+    "changes": "retain actual S89 50-iteration maxmin_key construction, float32 natural-L2 norm match, aligned target and shared-key solver; do not substitute the historical calibration predictor's 200-iteration float64 coefficients; save actual realized key columns"
+  },
+  {
+    "destination": "src/slea/calibration.py",
+    "legacy_source": "shared_key_editing/scripts/py/run_key_ceiling.py",
+    "legacy_file_sha256": "689e3f680923d5c522298b8e9f47c95a1eb7843151ca127aa0a603c79988e666",
+    "adapted_functions": ["prediction_keys", "single_firing", "analyze_calibration"],
+    "changes": "retain EN, norm-matched mean, 200-iteration maxmin and optimal single-pair prediction definitions, coefficient normalization and norm summaries; record separately the joint candidate response described by the paper; use only recorded new outcomes, never published logistic coefficients"
+  },
+  {
+    "destination": "src/slea/calibration.py",
+    "legacy_source": "shared_key_editing/scripts/py/ceiling_validation.py",
+    "legacy_file_sha256": "fdae42b4e9ed9c1763a9e873e06cd785c09d9b69571238d9080b6e27505c4d06",
+    "adapted_functions": ["joint_firing", "fit_logistic", "calibrate"],
+    "changes": "preserve Woodbury response, [8,-4] initialization, clipped-logit maximum likelihood and Nelder-Mead defaults; retain leave-one-construction-out order; report optimizer convergence; label historical predictor definitions separately from proxies using the recorded actual raw-mean/50-iteration keys; QP outcomes are excluded from fitting"
+  },
+  {
+    "destination": "src/slea/plot.py",
+    "legacy_source": "shared_key_editing/experiments/sae_residual_analysis/run_partC_analysis.py",
+    "legacy_file_sha256": "1a7612c4df6b50a91ae0264e37efcf315cfb433e0dd080cd4cc4b62f7ba7396f",
+    "adapted_functions": ["sae_scatter_points", "render_sae"],
+    "changes": "retain six diagnostic panels, selected top-1000 union ranks, numerical series, 150 DPI and panel layouts; read recorded aggregate measurements with explicit relocatable tensor hash checks; clarify overlap/M versus Jaccard, mean-absolute-difference ranks and constructed residual direction; raw heatmap uses four decimals and normalized heatmap two; export measured CSV, scatter points and renderer provenance without claiming aggregate hashes authenticate model execution"
+  },
+  {
+    "destination": "src/slea/covariance.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/rome/tok_dataset.py",
+    "legacy_file_sha256": "9b60fed19c73cc276964b7fac063db7cb6f085d0e048e8f1891afbdf751dc669",
+    "adapted_functions": ["TokenizedDataset", "length_collation", "make_padded_batch"],
+    "functions": ["flatten_masked_batch"],
+    "changes": "preserve tokenizer encode defaults, right zero padding, explicit position IDs and descending-length padded-token budgeting; compact formatting only for token dataset/collation; capture valid-token rows unchanged"
+  },
+  {
+    "destination": "src/slea/covariance.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/util/runningstats.py",
+    "legacy_file_sha256": "cae826b6471b6b5a4dd1f5da3adbd9cf697b01ae80585d59e727ca64f4ec47ae",
+    "adapted_functions": ["sample_indices", "SecondMoment", "save_moment"],
+    "changes": "retain Python Random(1) shuffle of all corpus indices before prefix selection and uncentered float32 batch X.T@X addition; preserve valid-token count and NPZ moment/sample_size schema; reject oversized requests rather than silently clamp; own constructor name, atomic outputs and identity-checked group-boundary resume"
+  },
+  {
+    "destination": "src/slea/covariance.py",
+    "legacy_source": "experiments/02_baseline_reproduction/EasyEdit/easyeditor/models/rome/layer_stats.py",
+    "legacy_file_sha256": "3b17703aa960463898ea2b3576c33eba793501beff4f1a9a2c7a3458922465ec",
+    "adapted_functions": ["prepare_documents", "collect_batch", "main"],
+    "changes": "pinned offline Wikipedia parquet shards in original concatenated row order; record row and text identities; retain 100-document outer groups, model-specific maximum length and three-times-length padded-token subbatches; collect requested layer inputs in one forward stopping at the highest layer instead of re-running each layer; preserve per-layer batch accumulation order and validate against independent stopped forwards; no editing or downloads in the public collector"
+  },
+  {
+    "destination": "src/slea/key_geometry.py",
+    "legacy_source": "shared_key_editing/experiments/key_diagnostics/diag_qp_vs_mean.py",
+    "legacy_file_sha256": "e98e64d86546796082a86dcfa4f420e3fe7a66454a965d398693b290dcbefc14",
+    "adapted_functions": ["qp_mean_cosine", "analyze_qp_mean"],
+    "changes": "preserve unit-M-norm mean comparison, QP rotation, worst-language and global-deviation directions, metric-orthogonal split, within-fact deviation SVD and layer-11 language comparisons; batch M-times-key products and label retained metric firing numerators explicitly; preserve arrays and population summaries; null projection fraction for a zero difference instead of division by zero"
+  },
+  {
+    "destination": "src/slea/stats.py",
+    "legacy_source": "new_experiments/scripts/analyze_bmike_loc.py",
+    "legacy_file_sha256": "ff0f50c88bb76f724f2faa604e9e6bb507e5fd0c7df2402ec5169588d784942b",
+    "adapted_functions": ["routing_groups", "routed_statistics"],
+    "changes": "retain language-mean per-fact subgroup metrics and weak-only Pearson correlation via numpy.corrcoef; join diagnostics and outcomes by explicit case IDs rather than positional masks; verify threshold/pair counts, bind source hashes and retain protection-split label; add existing paired tests per group and explicit null for empty/constant correlation"
+  }
+]
