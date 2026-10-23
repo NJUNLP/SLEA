@@ -1,0 +1,33 @@
+# Paper-faithful LU-LAFNs algorithm adaptation.  See docs/lulafns-faithful-adaptation.md.
+method: lulafns_paper_faithful_adaptation
+model_id: Qwen/Qwen3-8B-Base
+model_revision: 49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+dataset_id: KazeJiang/Multi-CounterFact
+dataset_revision: 7b36c28fccb2be4fba4a305a21db7b4618d52038
+languages: [en, zh, fr, ja, de]
+selection: strict_subject_complete
+layers: [25, 26, 27, 35]
+fact_token: subject_last
+beta: 0.0
+paraphrases_per_language: 30
+v_num_grad_steps: 30
+v_lr: 0.5
+v_weight_decay: 0.001
+clamp_norm_factor: 4
+kl_factor: 0.0625
+
+# Five templates = bare prompt plus four frozen, language-specific prefixes.
+# en/zh/fr/de retain author-source templates where available; ja is the declared
+# five-language interface extension.  These are never sampled per run.
+context_templates:
+  en: ["{}", "The Clean Power. {}", "The following are the. {}", "Therefore, the only. {}", "Because you are reading. {}"]
+  zh: ["{}", "我知道的， {}", "你怎么认为呢？ {}", "这是正确的说法。 {}", "我确定是对的。 {}"]
+  fr: ["{}", "jefferson county, texas property records. {}", "toi_api_calls: \". {}", "il y a des gens que je trouve plus. {}", "OMSA is proud to announce that. {}"]
+  ja: ["{}", "これは事実です。 {}", "次の質問です。 {}", "情報によれば。 {}", "確認します。 {}"]
+  de: ["{}", "Jaipur is the capital and the largest. {}", "Duane D. Lester: 5. {}", "Rechtsanwalt Stephan Rüter,. {}", "Kommen Sie und sehen Sie sich das akt. {}"]
+kl_templates:
+  en: "{} is a"
+  zh: "{}是"
+  fr: "{} est"
+  ja: "{}は"
+  de: "{} ist"
