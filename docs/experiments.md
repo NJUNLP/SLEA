@@ -91,7 +91,7 @@ python -m slea.run --config configs/qwen3_8b_n50.yaml \
 
 ## Baselines and ablations
 
-The eleven-method grid includes `slea`, `en_key`, `pl_key`, `no_protection`, `en_protected`, `pl_protected`, `slim` (greedy, 32 pins), `fused` (10 pins), both headline AlphaEdit variants, and `merge_avg`. Additional controls are separate conditions, not an expanded claim that every variant has a four-scale grid.
+The eleven-method grid includes `slea`, `en_key`, `pl_key`, `no_protection`, `en_protected`, `pl_protected`, `slim` (greedy, 32 pins), `fused` (10 pins), both headline AlphaEdit variants, and `merge_avg`. `merge_mean_native` is a separately audited Merging-style bridge rather than a retroactive twelfth grid condition. Additional controls are separate conditions, not an expanded claim that every variant has a four-scale grid. See the [baseline audit](baseline-audit-20261022.md) for the bridge's target-policy distinction, measured four-scale results, and the LangEdit-style adaptation boundary.
 
 | Arm | Definition |
 |---|---|
@@ -103,6 +103,7 @@ The eleven-method grid includes `slea`, `en_key`, `pl_key`, `no_protection`, `en
 | `fused` | QP-fused neighbor keys, default ten pins; actual counts, source tokens, and stabilization events recorded |
 | `alphaedit_perlang`, `alphaedit_sharedkey` | Raw-covariance null-space projections, threshold .02 and L2=1 |
 | `merge_avg` | Five independent clean-start single-language edits with the shared aligned target, then average their weight updates |
+| `merge_mean_native` | Five independent clean-start single-language edits with their native per-language targets, then average their weight updates; a labelled Merging-style bridge, not an exact external-paper reproduction |
 | `cluster2` | Two shared keys from the original fifteen candidate language splits, duplicated aligned value, union of firing protection positions |
 
 `mean_raw` and `maxmin_natural_norm` are separate unprotected main-model controls for [efficacy calibration](analysis.md#efficacy-calibration), not replacements for the default SLEA key.

@@ -11,7 +11,7 @@ from .vendor import nethook
 
 ARMS = (
     "no_protection", "en_protected", "pl_protected",
-    "fallback", "slim", "fused", "alphaedit_perlang", "alphaedit_sharedkey", "merge_avg", "source_key", "cluster2",
+    "fallback", "slim", "fused", "alphaedit_perlang", "alphaedit_sharedkey", "merge_avg", "merge_mean_native", "source_key", "cluster2",
     "mean_raw", "maxmin_natural_norm",
 )
 
@@ -143,14 +143,27 @@ def apply_variant(model, tok, entries, facts, keys, neighbors, matrices, hparams
         diagnostic.update(source_language=lang, pins_per_fact=[0] * n, edit_pairs=n)
         return diagnostic
 
-    if arm == "merge_avg":
+    if arm in {"merge_avg", "merge_mean_native"}:
+        # ``merge_avg`` is the historical SLEA control: five independent
+        # clean-start solves that share SLEA's aligned value target.  The
+        # native-target variant is intentionally separate: it is the closest
+        # bridge to multilingual model merging, whose per-language edit solve
+        # must retain its language's own value target.  Neither is labelled an
+        # exact reproduction of an external Merging Methods result because the
+        # model, benchmark, and metrics remain SLEA's.
         empty = {layer: torch.zeros(keys[0][layer].shape[1], 0) for layer in layers}
         updates = {}
         for li, lang in enumerate(LANGUAGES):
             edit = {layer: torch.stack([fact[layer][li] for fact in keys], dim=1).float() for layer in layers}
             requests = [make_easyedit_req(lang, entry["eval"][lang]) for entry in entries]
             current = memit_write.make_cur_zs_fn(model, tok, requests, hparams, layers, device)
-            deltas = memit_write.execute_pairs_solve(model, tok, hparams, edit, align, empty, layers, current)
+            if arm == "merge_avg":
+                targets = align
+            else:
+                targets = torch.stack(
+                    [fact["Vw"][li].float() + fact["delta"].float() for fact in facts], dim=1
+                ).to(device)
+            deltas = memit_write.execute_pairs_solve(model, tok, hparams, edit, targets, empty, layers, current)
             for name, (adj, resid) in deltas.items():
                 update = resid.double() @ adj.double().T
                 updates[name] = updates.get(name, 0) + update.cpu()
@@ -161,7 +174,8 @@ def apply_variant(model, tok, entries, facts, keys, neighbors, matrices, hparams
                 weight = nethook.get_parameter(model, name)
                 update = memit_write.upd_matrix_match_shape((update / len(LANGUAGES)).to(weight.device), weight.shape)
                 weight[...] += update.to(dtype=weight.dtype)
-        diagnostic.update(pins_per_fact=[0] * n, independent_edits=len(LANGUAGES), edit_pairs_per_language=n)
+        diagnostic.update(pins_per_fact=[0] * n, independent_edits=len(LANGUAGES), edit_pairs_per_language=n,
+                          merge_target_policy="slea_aligned" if arm == "merge_avg" else "per_language_native")
         return diagnostic
 
     unconditional_perlang = arm == "pl_protected" and getattr(hparams, "evaluation_neighborhood", "original") == "fresh"

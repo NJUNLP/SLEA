@@ -218,6 +218,36 @@ def test_merging_uses_same_align_target_and_independent_clean_edits(monkeypatch)
     torch.testing.assert_close(model.proj.weight, original + sum(updates) / 5, atol=1e-12, rtol=1e-12)
 
 
+def test_native_merging_uses_per_language_targets_and_independent_clean_edits(monkeypatch):
+    entries, facts, keys, nb, matrices, hp, templates = inputs()
+    model = torch.nn.Module()
+    model.proj = torch.nn.Linear(6, 2, bias=False, dtype=torch.float64)
+    original = model.proj.weight.detach().clone()
+    languages, updates = [], []
+
+    def current(model, tok, requests, *args):
+        languages.append([r["lang"] for r in requests])
+        return None
+
+    def solve(model, tok, hparams, edit, targets, protection, layers, current):
+        torch.testing.assert_close(model.proj.weight, original, atol=0, rtol=0)
+        li = len(updates)
+        expected = torch.stack([f["Vw"][li] + f["delta"] for f in facts], dim=1)
+        torch.testing.assert_close(targets, expected)
+        assert all(value.shape[1] == 0 for value in protection.values())
+        adj = edit[0].double()
+        updates.append(targets.double() @ adj.T)
+        return {"proj.weight": (adj, targets.double())}
+
+    monkeypatch.setattr(memit_write, "make_cur_zs_fn", current)
+    monkeypatch.setattr(memit_write, "execute_pairs_solve", solve)
+    diagnostic = variants.apply_variant(model, None, entries, facts, keys, nb, matrices, hp, templates, None,
+                                        "merge_mean_native", "cpu")
+    assert languages == [[lang] * 2 for lang in LANGUAGES]
+    assert diagnostic["merge_target_policy"] == "per_language_native"
+    torch.testing.assert_close(model.proj.weight, original + sum(updates) / 5, atol=1e-12, rtol=1e-12)
+
+
 def test_alphaedit_equation_orientation_and_restoration():
     model = torch.nn.Module()
     model.proj = torch.nn.Linear(3, 2, bias=False, dtype=torch.float64)
