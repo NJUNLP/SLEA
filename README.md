@@ -96,6 +96,7 @@ Scores are means over facts and the five languages, displayed to three decimal p
 |---|---|
 | [Getting started](docs/getting-started.md) | Environment, external assets, paths, first run, covariance reconstruction |
 | [Experiments](docs/experiments.md) | Protocols, scales, model profiles, baselines, ablations, benchmarks |
+| [Baseline audit](docs/baseline-audit-20261022.md) | Scope, provenance, and four-scale measurements for merging-style and LangEdit-style adaptations |
 | [Analysis](docs/analysis.md) | Result exports, paired statistics, plots, geometry, calibration, SAE |
 | [Reproducibility](docs/reproducibility.md) | Recorded results, validation history, paper coverage, known limitations |
 
