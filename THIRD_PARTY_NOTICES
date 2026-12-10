@@ -1,5 +1,5 @@
 The selected EasyEdit support functions under src/slea/vendor originate from a locally modified EasyEdit source snapshot. The supplied MIT license text is preserved in src/slea/vendor/LICENSE. Per-file source hashes and selected symbols are recorded in source_provenance.json. These notices apply to those third-party portions; they do not choose a license for the SLEA project.
 
-SLEA method functions were selectively migrated from the supplied research implementation. The project-wide license and public attribution are pending author confirmation.
+SLEA method functions were selectively migrated from the supplied research implementation. The SLEA project code is licensed under MIT; see the repository-root LICENSE.
 
 Model, dataset, and covariance assets are external inputs and are not redistributed. Their licenses and access terms are separate from the code license.
