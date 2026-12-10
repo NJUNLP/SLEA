@@ -1,8 +1,8 @@
 # SLEA
 
-**One Edit for All Languages: Locality-Preserving Multilingual Knowledge Editing**
+**SLEA: Shared Locality-Preserving Editing for All Languages**
 
-SLEA (**Shared Locality-preserving Editing for All languages**) edits a fact across languages through a shared key and target value, with targeted protection of neighboring token representations. This repository contains the research implementation, evaluation entry points, and configurations for the paper's experiments.
+SLEA (**Shared Locality-Preserving Editing for All Languages**) edits a fact across languages through a shared key and target value, with targeted protection of neighboring token representations. This repository contains the research implementation, evaluation entry points, and configurations for the paper's experiments.
 
 [Installation](#installation) · [Quick start](#quick-start) · [Experiments](#experiments) · [Results](#results) · [Documentation](#documentation)
 
@@ -123,6 +123,6 @@ SLEA builds on the locate-and-edit line of work, including [ROME](https://github
 
 ## Citation and license
 
-Paper: *One Edit for All Languages: Locality-Preserving Multilingual Knowledge Editing*.
+Paper: *SLEA: Shared Locality-Preserving Editing for All Languages*.
 
-Author list, venue/year, public paper identifier, and the finalized citation await author confirmation. **SLEA project code is licensed under MIT; see [LICENSE](LICENSE).** The [vendored EasyEdit license](src/slea/vendor/LICENSE) applies only to those third-party portions, not the whole repository. Model and dataset licenses are separate.
+Authors: Xiang Liu, Changjiang Gao, Ruoxi Zhou, and Shujian Huang. Accepted at AAAI 2027. The arXiv identifier and finalized BibTeX citation will be added after the preprint is publicly announced. **SLEA project code is licensed under MIT; see [LICENSE](LICENSE).** The [vendored EasyEdit license](src/slea/vendor/LICENSE) applies only to those third-party portions, not the whole repository. Model and dataset licenses are separate.
