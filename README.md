@@ -125,4 +125,4 @@ SLEA builds on the locate-and-edit line of work, including [ROME](https://github
 
 Paper: *One Edit for All Languages: Locality-Preserving Multilingual Knowledge Editing*.
 
-Author list, venue/year, public paper identifier, and the finalized citation await author confirmation. **The project-wide license is not yet specified.** The [vendored EasyEdit license](src/slea/vendor/LICENSE) applies only to those third-party portions, not the whole repository. Model and dataset licenses are separate.
+Author list, venue/year, public paper identifier, and the finalized citation await author confirmation. **SLEA project code is licensed under MIT; see [LICENSE](LICENSE).** The [vendored EasyEdit license](src/slea/vendor/LICENSE) applies only to those third-party portions, not the whole repository. Model and dataset licenses are separate.
